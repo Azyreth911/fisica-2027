@@ -2181,3 +2181,7 @@ a.contact-item:hover {
     grid-template-columns: 1fr;
   }
 }
+
+.schedule-panel {
+  margin-top: 32px;
+}
