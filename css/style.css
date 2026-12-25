@@ -1731,3 +1731,11 @@ a.contact-item:hover {
     margin-top: 26px;
   }
 }
+
+@media (max-width: 600px) {
+  .sign-torch {
+    height: 44px;
+    width: auto !important;
+    object-fit: contain;
+  }
+}
