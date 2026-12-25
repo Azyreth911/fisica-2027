@@ -3,6 +3,15 @@
    ========================================================= */
 
 (() => {
+  // Lock background video height in pixels so mobile address-bar hide/show never causes a zoom jump
+  const bgWrap = document.querySelector('.bg-video-wrap');
+  function lockBgVideoHeight() {
+    if (!bgWrap) return;
+    const lockedHeight = Math.max(window.innerHeight, window.screen.height);
+    bgWrap.style.height = `${lockedHeight}px`;
+  }
+  lockBgVideoHeight();
+  
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------------------------------------------------------
@@ -138,7 +147,15 @@
   if (!prefersReducedMotion) {
     initParticles();
     animateParticles();
-    window.addEventListener('resize', initParticles);
+    let lastWidth = window.innerWidth;
+    window.addEventListener('resize', () => {
+      // Only resize on real orientation/window width changes, ignore mobile address-bar height changes
+      if (window.innerWidth !== lastWidth) {
+        lastWidth = window.innerWidth;
+        initParticles();
+        lockBgVideoHeight();
+      }
+    });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && animationId) {
         cancelAnimationFrame(animationId);
