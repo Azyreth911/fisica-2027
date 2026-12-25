@@ -2,7 +2,7 @@
 // Edit event descriptions, rules, timings, and prizes anytime here.
 
 const SYMPOSIUM_CONFIG = {
-  googleFormUrl: 'https://forms.gle/YOUR-FORM-LINK',
+  googleFormUrl: 'https://forms.gle/ypg5up9DM85cABSz5',
   fee: '₹200 per participant',
   deadline: 'February 10, 2027'
 };
