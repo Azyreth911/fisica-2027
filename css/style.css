@@ -1702,3 +1702,32 @@ a.contact-item:hover {
     rgba(10, 12, 20, 0.45) 100%
   );
 }
+
+/* ================= MOBILE POLISH FIXES ================= */
+/* 1. Keep event numbers (1., 2., 3.) cleanly beside multi-line links */
+.event-list {
+  list-style-position: outside;
+  padding-left: 22px;
+}
+
+.event-link {
+  display: inline;
+  padding: 2px 4px;
+}
+
+.event-link::after {
+  margin-left: 6px;
+}
+
+/* 2. Prevent yellow splash text from overlapping "Chart • Conquer • Create" on mobile */
+@media (max-width: 640px) {
+  .mc-splash {
+    right: -4px;
+    bottom: -4px;
+    font-size: 0.74rem;
+  }
+
+  .hero-tagline {
+    margin-top: 24px;
+  }
+}
