@@ -2185,3 +2185,21 @@ a.contact-item:hover {
 .schedule-panel {
   margin-top: 32px;
 }
+
+/* ================= MOBILE MODAL SCROLL FIX ================= */
+.modal-overlay,
+.modal-backdrop,
+.event-modal,
+.modal {
+  align-items: flex-start !important;
+  overflow-y: auto !important;
+  padding: 20px 12px 40px !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+div:has(> .modal-header) {
+  margin: 0 auto !important;
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+}
