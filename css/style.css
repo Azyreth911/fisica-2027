@@ -1675,12 +1675,16 @@ a.contact-item:hover {
 /* ================= FULLSCREEN BACKGROUND VIDEO ================= */
 .bg-video-wrap {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
+  height: 100vh;   /* fallback for older browsers */
+  height: 100lvh;  /* locks to largest mobile viewport so address bar hide/show never resizes it */
   overflow: hidden;
   z-index: -1;
   pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
 }
 
 .bg-video {
@@ -1688,7 +1692,8 @@ a.contact-item:hover {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transform: scale(1.02); /* hides any thin edge artifacts */
+  transform: translate3d(0, 0, 0) scale(1.02);
+  will-change: transform;
 }
 
 /* Subtle dark tint so the hero text and panels stay crisp over any video */
