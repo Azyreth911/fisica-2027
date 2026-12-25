@@ -1,0 +1,1704 @@
+/* ================= FONT SETUP ================= */
+@font-face {
+  font-family: 'MinecraftTen';
+  src:
+    url('../assets/fonts/Minecraft-Tenv2.woff2') format('woff2'),
+    url('../assets/fonts/Minecraft-Tenv2.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-mc: 'MinecraftTen', 'Impact', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --text-white: #ffffff;
+  --text-dept: #3ce0a8;
+  --text-muted: #a6aab5;
+  --mc-green: #3c9c33;
+  --mc-green-top: #6ad95b;
+  --mc-green-dark: #25681e;
+  --mc-green-glow: rgba(72, 214, 86, 0.58);
+}
+
+/* ================= RESET & BASE ================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  color: var(--text-white);
+  background-color: #161822;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ================= TOP OBSIDIAN NAVBAR ================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background-image:
+    linear-gradient(180deg, rgba(14, 12, 22, 0.55) 0%, rgba(10, 9, 18, 0.72) 100%),
+    url('../assets/tex-obsidian.png');
+  background-size: auto, 112px 112px;
+  background-repeat: repeat;
+  border-top: 4px solid #2b2f38;
+  border-bottom: 3px solid #09080f;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.7);
+}
+
+.nav-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Left Brand Block */
+.brand {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  line-height: 1.15;
+}
+
+.brand-college {
+  font-family: var(--font-mc);
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  letter-spacing: 0.04em;
+  color: var(--text-white);
+  text-shadow: 2px 2px 0 #000000;
+}
+
+.brand-dept {
+  font-family: var(--font-body);
+  font-size: clamp(0.76rem, 1.05vw, 0.92rem);
+  font-weight: 500;
+  color: var(--text-dept);
+  margin-top: 2px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+/* Right Navigation + CTA */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.nav-link {
+  font-family: var(--font-mc);
+  font-size: 1.08rem;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  text-shadow: 2px 2px 0 #000000;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text-white);
+}
+
+.nav-link.active {
+  border-bottom-color: var(--text-white);
+}
+
+/* Reusable Blocky Minecraft Green Button */
+.mc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mc);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #ffffff;
+  background: linear-gradient(180deg, #4cb842 0%, #3a9231 100%);
+  border: 2px solid #0f210d;
+  box-shadow:
+    inset 0 3px 0 var(--mc-green-top),
+    inset 0 -3px 0 var(--mc-green-dark),
+    inset 3px 0 0 #56c24b,
+    inset -3px 0 0 #2d7625;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.08s ease, box-shadow 0.15s ease;
+}
+
+.mc-btn:hover {
+  filter: brightness(1.1);
+}
+
+.mc-btn:active {
+  transform: translateY(2px);
+}
+
+.mc-btn-nav {
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  padding: 7px 18px 9px;
+  box-shadow:
+    inset 0 3px 0 var(--mc-green-top),
+    inset 0 -3px 0 var(--mc-green-dark),
+    inset 3px 0 0 #56c24b,
+    inset -3px 0 0 #2d7625,
+    0 0 18px var(--mc-green-glow),
+    0 0 6px rgba(106, 217, 91, 0.45);
+}
+
+.mc-btn-nav:hover {
+  box-shadow:
+    inset 0 3px 0 #82ea74,
+    inset 0 -3px 0 var(--mc-green-dark),
+    inset 3px 0 0 #62cf56,
+    inset -3px 0 0 #2d7625,
+    0 0 24px rgba(82, 232, 98, 0.8);
+}
+
+/* Mobile Hamburger Button */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid #444857;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #ffffff;
+}
+
+/* ================= MAIN CANVAS ================= */
+.page-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 28px 24px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ================= BOTTOM CONTACT FOOTER ================= */
+.site-footer {
+  width: 100%;
+  background-image:
+    linear-gradient(180deg, rgba(20, 22, 28, 0.78) 0%, rgba(14, 16, 22, 0.86) 100%),
+    url('../assets/tex-cobblestone.png');
+  background-size: auto, 128px 128px;
+  background-repeat: repeat;
+  border-top: 3px solid #101218;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.1),
+    0 -6px 18px rgba(0, 0, 0, 0.55);
+}
+
+.footer-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 24px 12px;
+  text-align: center;
+}
+
+.footer-heading {
+  font-family: var(--font-mc);
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: #cdd2dc;
+  text-shadow: 2px 2px 0 #000000;
+  margin-bottom: 8px;
+}
+
+.footer-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 26px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #f2f4f8;
+}
+
+.contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f2f4f8;
+  text-decoration: none;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+.contact-item a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.contact-item a:hover,
+a.contact-item:hover {
+  color: var(--text-dept);
+}
+
+.contact-item .sep {
+  margin: 0 6px;
+  opacity: 0.55;
+}
+
+.contact-icon {
+  width: 16px;
+  height: 16px;
+  color: #cfd5e0;
+  flex-shrink: 0;
+}
+
+.footer-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  margin: 10px auto 8px;
+  max-width: 900px;
+}
+
+.footer-copy {
+  font-size: 0.74rem;
+  color: #adb3c0;
+  letter-spacing: 0.01em;
+}
+
+/* ================= STEP 3: HERO SECTION ================= */
+.hero {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: -6px;
+}
+
+.hero-kicker {
+  font-family: var(--font-mc);
+  font-size: clamp(1.15rem, 1.9vw, 1.65rem);
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  text-shadow: 2px 3px 0 rgba(0, 0, 0, 0.85);
+  margin-bottom: 4px;
+}
+
+/* Crops extra top/bottom transparent padding around fisica-logo.png cleanly */
+.hero-logo-wrap {
+  width: clamp(270px, 30vw, 415px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.hero-logo {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.7));
+}
+
+.hero-tagline {
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 1.55vw, 1.42rem);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.015em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+  margin-top: 14px;
+  margin-bottom: 18px;
+}
+
+/* Wooden Date / Venue / Eligibility Sign */
+.info-sign {
+  position: relative;
+  width: min(520px, 100%);
+  padding: 10px 26px;
+  background-image:
+    linear-gradient(180deg, rgba(118, 76, 38, 0.35), rgba(74, 44, 18, 0.55)),
+    url('../assets/tex-oak-wood.png');
+  background-size: auto, 96px 96px;
+  background-repeat: repeat;
+  border: 3px solid #1e1208;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 212, 152, 0.28),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.55),
+    0 10px 24px rgba(0, 0, 0, 0.6);
+}
+
+.info-sign-inner {
+  background-image:
+    radial-gradient(circle at 0% 45%, rgba(255, 175, 65, 0.22), transparent 36%),
+    radial-gradient(circle at 100% 45%, rgba(255, 175, 65, 0.22), transparent 36%),
+    linear-gradient(180deg, rgba(38, 21, 10, 0.78) 0%, rgba(28, 15, 7, 0.85) 100%),
+    url('../assets/tex-oak-wood.png');
+  background-size: auto, auto, auto, 96px 96px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  border: 2px solid #241307;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.65);
+  padding: 13px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sign-row {
+  line-height: 1.3;
+  text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.85);
+}
+
+.sign-label {
+  font-family: var(--font-mc);
+  font-size: clamp(0.88rem, 1.1vw, 1.02rem);
+  letter-spacing: 0.04em;
+  color: #e8aa4f;
+  margin-right: 4px;
+}
+
+.sign-value {
+  font-family: var(--font-mc);
+  font-size: clamp(0.88rem, 1.1vw, 1.02rem);
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.sign-value-body {
+  font-family: var(--font-body);
+  font-size: clamp(0.84rem, 1vw, 0.94rem);
+  font-weight: 500;
+  color: #f3f1ed;
+}
+
+/* Side Torches */
+.sign-torch {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-54%);
+  height: 58px;
+  width: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba(255, 175, 45, 0.85));
+}
+
+.sign-torch-left {
+  left: 6px;
+}
+
+.sign-torch-right {
+  right: 6px;
+}
+
+@media (max-width: 600px) {
+  .info-sign {
+    padding: 8px 18px;
+  }
+
+  .info-sign-inner {
+    padding: 12px 14px;
+  }
+
+  .sign-torch {
+    width: 44px;
+  }
+}
+
+/* ================= STEP 4: HOME PANELS ================= */
+.home-panels {
+  width: 100%;
+  max-width: 1040px;
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.panel-heading {
+  font-family: var(--font-mc);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.85);
+  margin-bottom: 8px;
+}
+
+/* ---------- LEFT PANEL: COBBLESTONE EVENTS BOX ---------- */
+.events-panel {
+  display: flex;
+  padding: 13px;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.14)),
+    url('../assets/tex-cobblestone.png');
+  background-size: auto, 96px 96px;
+  background-repeat: repeat;
+  border: 3px solid #14161b;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.5),
+    0 12px 26px rgba(0, 0, 0, 0.62);
+}
+
+.events-inner {
+  flex: 1;
+  background: linear-gradient(180deg, #3e4146 0%, #34373c 100%);
+  border: 3px solid #1c1e22;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.event-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.event-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.event-content {
+  text-align: left;
+}
+
+.event-list {
+  list-style-position: inside;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.96rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #f0f2f5;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+/* Right cobblestone strip with diamond pickaxe */
+.events-side-strip {
+  width: 42px;
+  flex-shrink: 0;
+  margin-left: 10px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.events-pickaxe {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+/* ---------- RIGHT PANEL: OAK WOOD REGISTRATION BOX ---------- */
+.reg-panel {
+  position: relative;
+  padding: 13px;
+  background-image:
+    linear-gradient(180deg, rgba(138, 92, 46, 0.22), rgba(70, 42, 16, 0.42)),
+    url('../assets/tex-oak-wood.png');
+  background-size: auto, 96px 96px;
+  background-repeat: repeat;
+  border: 3px solid #1e1208;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 214, 160, 0.26),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.55),
+    0 12px 26px rgba(0, 0, 0, 0.62);
+}
+
+/* 4 Iron Corner Brackets */
+.wood-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, #8b8f96 0%, #5e6268 100%);
+  border: 2px solid #1b1d20;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.35),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.45);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.wood-corner::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%);
+  background: #2f3237;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.wood-corner.tl { top: -3px; left: -3px; }
+.wood-corner.tr { top: -3px; right: -3px; }
+.wood-corner.bl { bottom: -3px; left: -3px; }
+.wood-corner.br { bottom: -3px; right: -3px; }
+
+.reg-inner {
+  height: 100%;
+  background-image:
+    linear-gradient(180deg, rgba(72, 43, 18, 0.68) 0%, rgba(56, 33, 14, 0.78) 100%),
+    url('../assets/tex-oak-wood.png');
+  background-size: auto, 96px 96px;
+  background-repeat: repeat;
+  border: 3px solid #2b180a;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+  padding: 18px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.reg-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.reg-details {
+  text-align: left;
+  flex: 1;
+}
+
+.reg-block {
+  margin-top: 10px;
+}
+
+.reg-label {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: #f3ede4;
+  line-height: 1.35;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+
+.reg-text {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.35;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Framed QR Card */
+.qr-card {
+  width: 122px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #74787f 0%, #52565c 100%);
+  border: 2px solid #1b1d21;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45),
+    0 4px 12px rgba(0, 0, 0, 0.45);
+  padding: 6px 6px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.qr-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+  padding: 4px;
+  border: 2px solid #23262b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-svg,
+.qr-box img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.qr-caption {
+  font-family: var(--font-mc);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #000000;
+  margin-top: 5px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Full-width Green REGISTER NOW Button */
+.mc-btn-register {
+  width: 100%;
+  font-size: 1.12rem;
+  letter-spacing: 0.06em;
+  padding: 10px 18px 11px;
+  box-shadow:
+    inset 0 3px 0 #70df61,
+    inset 0 -4px 0 #23611c,
+    inset 3px 0 0 #58c64d,
+    inset -3px 0 0 #2c7324,
+    0 4px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- PANEL RESPONSIVENESS ---------- */
+@media (max-width: 900px) {
+  .home-panels {
+    grid-template-columns: 1fr;
+    max-width: 620px;
+  }
+}
+
+@media (max-width: 520px) {
+  .events-side-strip {
+    display: none;
+  }
+
+  .events-inner {
+    padding: 16px;
+  }
+
+  .event-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .reg-top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .reg-details {
+    text-align: center;
+  }
+}
+
+/* ================= STEP 5: EVENTS ARENA PAGE ================= */
+
+/* Golden-Amber Active Tab Highlight (Events / Registration / Contact pages) */
+.nav-link.active-tab {
+  color: #ffffff;
+  background: linear-gradient(180deg, #b88428 0%, #805716 100%);
+  border: 2px solid #241604;
+  padding: 5px 12px 6px;
+  box-shadow:
+    inset 0 2px 0 #e6b856,
+    inset 0 -2px 0 #593b0b,
+    0 0 14px rgba(232, 170, 79, 0.45);
+}
+
+.events-page-main {
+  gap: 18px;
+  padding-top: 22px;
+  padding-bottom: 28px;
+}
+
+.page-hero {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.arena-title {
+  font-family: var(--font-mc);
+  font-size: clamp(1.8rem, 3.6vw, 3.05rem);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: #d6d9e0;
+  text-shadow:
+    0 4px 0 #1b1d22,
+    3px 0 0 #1b1d22,
+    -3px 0 0 #1b1d22,
+    0 -2px 0 #1b1d22,
+    0 8px 18px rgba(0, 0, 0, 0.75);
+}
+
+.arena-subtitle {
+  font-family: var(--font-mc);
+  font-size: clamp(0.82rem, 1.25vw, 1.08rem);
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.85);
+}
+
+.arena-subtitle span {
+  opacity: 0.65;
+  margin: 0 6px;
+}
+
+.eligibility-pill {
+  background: rgba(24, 26, 32, 0.85);
+  border: 2px solid #595d68;
+  box-shadow:
+    inset 0 0 0 2px #14161b,
+    0 4px 12px rgba(0, 0, 0, 0.5);
+  padding: 6px 18px;
+  margin-top: 2px;
+}
+
+/* Cobblestone-Topped Arena Section Panels */
+.arena-section {
+  width: 100%;
+  max-width: 1120px;
+  background: linear-gradient(180deg, rgba(44, 47, 53, 0.94) 0%, rgba(34, 37, 42, 0.96) 100%);
+  border: 3px solid #15171c;
+  box-shadow:
+    inset 0 0 0 2px #525660,
+    0 12px 26px rgba(0, 0, 0, 0.65);
+}
+
+.arena-header-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background-image:
+    linear-gradient(180deg, rgba(25, 27, 32, 0.42), rgba(15, 17, 22, 0.58)),
+    url('../assets/tex-cobblestone.png');
+  background-size: auto, 64px 64px;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+  border-bottom: 3px solid #15171c;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.16);
+}
+
+.arena-bar-icon {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.arena-bar-title {
+  font-family: var(--font-mc);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #000000;
+}
+
+.arena-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding: 14px;
+}
+
+/* Event Cards */
+.arena-card {
+  width: 100%;
+  text-align: left;
+  font-family: var(--font-body);
+  color: #ffffff;
+  background: linear-gradient(180deg, #3c3f45 0%, #31343a 100%);
+  border: 2px solid #181a1f;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.arena-card-clickable {
+  cursor: pointer;
+}
+
+.arena-card-clickable:hover {
+  transform: translateY(-2px);
+  border-color: #e8aa4f;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.16),
+    0 6px 16px rgba(0, 0, 0, 0.5),
+    0 0 12px rgba(232, 170, 79, 0.25);
+}
+
+.arena-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.arena-card-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arena-card-icon svg,
+.arena-card-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.arena-card-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+  margin-bottom: 5px;
+}
+
+.arena-card-desc {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: #d0d4dd;
+}
+
+.arena-card-foot {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.arena-card-meta {
+  font-size: 0.78rem;
+  color: #c2c7d1;
+}
+
+.arena-card-tag {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #e8aa4f;
+  margin-top: 2px;
+}
+
+/* Bottom Registration Strip */
+.arena-reg-strip {
+  width: 100%;
+  max-width: 1120px;
+  background: linear-gradient(180deg, rgba(44, 47, 53, 0.95) 0%, rgba(32, 35, 40, 0.96) 100%);
+  border: 3px solid #15171c;
+  box-shadow:
+    inset 0 0 0 2px #525660,
+    0 10px 22px rgba(0, 0, 0, 0.6);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.strip-info {
+  font-size: 0.95rem;
+  color: #e7eaf0;
+}
+
+.strip-sep {
+  margin: 0 10px;
+  opacity: 0.5;
+}
+
+.strip-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.strip-qr-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.strip-qr-label {
+  font-family: var(--font-mc);
+  font-size: 0.64rem;
+  line-height: 1.25;
+  text-align: right;
+  color: #d6dae3;
+  letter-spacing: 0.04em;
+}
+
+.mini-qr-box {
+  width: 40px;
+  height: 40px;
+  background: #ffffff;
+  padding: 2px;
+  border: 2px solid #181a1f;
+  flex-shrink: 0;
+}
+
+.mini-qr-box svg,
+.mini-qr-box img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mc-btn-strip {
+  font-size: 0.98rem;
+  letter-spacing: 0.05em;
+  padding: 8px 20px 9px;
+}
+
+/* ================= EVENT DETAIL MODAL ================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(8, 10, 16, 0.78);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.event-modal-frame {
+  width: min(940px, 100%);
+  padding: 10px;
+  background-image:
+    linear-gradient(180deg, rgba(138, 92, 46, 0.25), rgba(66, 38, 15, 0.48)),
+    url('../assets/tex-oak-wood.png');
+  background-size: auto, 96px 96px;
+  background-repeat: repeat;
+  border: 3px solid #1a0f06;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 214, 160, 0.25),
+    0 20px 50px rgba(0, 0, 0, 0.85);
+}
+
+.event-modal-inner {
+  background: linear-gradient(180deg, #43464c 0%, #34373d 100%);
+  border: 3px solid #1c1e23;
+  padding: 18px 22px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.modal-icon-slot {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.modal-icon-slot svg {
+  width: 100%;
+  height: 100%;
+}
+
+.modal-title {
+  font-family: var(--font-mc);
+  font-size: clamp(1.2rem, 2vw, 1.75rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #000000;
+}
+
+.modal-meta {
+  font-size: 0.86rem;
+  color: #cfd4de;
+  margin-top: 2px;
+}
+
+.modal-status {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #5ee66c;
+  margin-top: 4px;
+  letter-spacing: 0.03em;
+}
+
+.modal-close-btn {
+  font-family: var(--font-mc);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  background: linear-gradient(180deg, #5d616b 0%, #42464f 100%);
+  border: 2px solid #181a1f;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45);
+  padding: 7px 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.modal-close-btn:hover {
+  filter: brightness(1.12);
+}
+
+/* 4-Column Quick Stats Bar */
+.modal-stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  background: rgba(27, 29, 34, 0.72);
+  border: 2px solid #1b1d22;
+  padding: 12px 14px;
+}
+
+.modal-stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.74rem;
+  color: #b4bac7;
+}
+
+.stat-value {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+/* Rules & Awards Subpanels */
+.modal-body-grid {
+  display: grid;
+  grid-template-columns: 1.38fr 1fr;
+  gap: 14px;
+}
+
+.modal-subpanel {
+  background: rgba(29, 31, 36, 0.72);
+  border: 2px solid #1b1d22;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-subpanel-bar {
+  font-family: var(--font-mc);
+  font-size: 0.96rem;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #000000;
+  padding: 7px 14px;
+  background-image:
+    linear-gradient(180deg, rgba(25, 27, 32, 0.4), rgba(15, 17, 22, 0.56)),
+    url('../assets/tex-cobblestone.png');
+  background-size: auto, 64px 64px;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+  border-bottom: 2px solid #181a1f;
+}
+
+.modal-rules-list {
+  padding: 14px 18px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #ebedf2;
+}
+
+.modal-awards-content {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.award-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.award-trophy {
+  font-size: 1.45rem;
+  line-height: 1.1;
+}
+
+.award-rank {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.gold-text { color: #f5c24c; }
+.silver-text { color: #d4dbe6; }
+
+.award-desc {
+  font-size: 0.85rem;
+  color: #e8ebf0;
+  margin-top: 2px;
+}
+
+.award-note {
+  font-size: 0.82rem;
+  color: #c2c7d1;
+  line-height: 1.4;
+}
+
+.modal-cta-row {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-qr-mini {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mc-btn-modal {
+  flex: 1;
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.modal-back-link {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #c9ced8;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+.modal-back-link:hover {
+  color: #ffffff;
+}
+
+/* Events Page Responsiveness */
+@media (max-width: 900px) {
+  .arena-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .modal-body-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .modal-header {
+    flex-direction: column;
+  }
+
+  .modal-stats-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 960px) {
+  .nav-container {
+    padding: 12px 20px;
+    flex-wrap: wrap;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 0 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .nav-menu.open {
+    display: flex;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+/* ================= DYNAMIC MOTION & ATMOSPHERE ================= */
+
+/* Ambient particle canvas sits between background and page content */
+#mcParticles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.site-header,
+.page-main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Make hero-logo-wrap an anchor for the bouncing splash text */
+.hero-logo-wrap {
+  position: relative;
+}
+
+.hero-logo {
+  cursor: pointer;
+  will-change: transform;
+  transition: filter 0.2s ease;
+}
+
+.hero-logo:hover {
+  filter: drop-shadow(0 10px 18px rgba(255, 160, 50, 0.35));
+}
+
+/* Iconic Bouncing Yellow Minecraft Splash Text */
+.mc-splash {
+  position: absolute;
+  right: -85px;
+  bottom: 16px;
+  font-family: var(--font-mc);
+  font-size: clamp(0.8rem, 1.15vw, 1.02rem);
+  color: #ffff55;
+  text-shadow: 2px 2px 0 #3f3f00, 0 0 10px rgba(255, 255, 85, 0.45);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+  z-index: 5;
+  transform-origin: center;
+  animation: splashPulse 1.35s ease-in-out infinite;
+}
+
+@keyframes splashPulse {
+  0%, 100% {
+    transform: rotate(-14deg) scale(1);
+  }
+  50% {
+    transform: rotate(-14deg) scale(1.09);
+  }
+}
+
+/* Flickering Torches & Breathing Warm Glow on the Wooden Sign */
+.sign-torch {
+  animation: torchFlicker 2.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.sign-torch-right {
+  animation-delay: -1.1s;
+}
+
+@keyframes torchFlicker {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(255, 175, 45, 0.85));
+    transform: translateY(-54%) scale(1);
+  }
+  25% {
+    filter: drop-shadow(0 0 13px rgba(255, 195, 70, 1));
+    transform: translateY(-55%) scale(1.03);
+  }
+  55% {
+    filter: drop-shadow(0 0 6px rgba(255, 145, 30, 0.72));
+    transform: translateY(-54%) scale(0.99);
+  }
+  80% {
+    filter: drop-shadow(0 0 11px rgba(255, 185, 55, 0.95));
+    transform: translateY(-54.5%) scale(1.02);
+  }
+}
+
+.info-sign-inner {
+  animation: lanternBreath 3.6s ease-in-out infinite;
+}
+
+@keyframes lanternBreath {
+  0%, 100% {
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.65);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 18px rgba(255, 168, 52, 0.2),
+      inset 0 0 12px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* Compact Live Countdown + Minecraft XP Bar */
+.mc-countdown {
+  margin-top: 14px;
+  width: min(520px, 100%);
+  background: rgba(16, 18, 26, 0.84);
+  border: 2px solid #484d5b;
+  box-shadow:
+    inset 0 0 0 2px #0f1117,
+    0 8px 20px rgba(0, 0, 0, 0.55);
+  padding: 10px 16px 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.cd-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mc);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  color: #a9b2c3;
+}
+
+.cd-live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #5ee66c;
+  box-shadow: 0 0 8px #5ee66c;
+  margin-right: 6px;
+  vertical-align: middle;
+  animation: liveBlink 1.5s steps(2, start) infinite;
+}
+
+@keyframes liveBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.cd-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.cd-slot {
+  background: linear-gradient(180deg, #272b35 0%, #1c1f27 100%);
+  border: 2px solid #101218;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45);
+  padding: 6px 4px;
+  text-align: center;
+}
+
+.cd-num {
+  display: block;
+  font-family: var(--font-mc);
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+  color: #7bff6b;
+  text-shadow: 2px 2px 0 #0d220a, 0 0 10px rgba(106, 232, 92, 0.35);
+  line-height: 1.1;
+}
+
+.cd-unit {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #aeb6c7;
+  margin-top: 2px;
+  text-transform: uppercase;
+}
+
+/* Authentic Segmented Minecraft XP Bar */
+.xp-bar-track {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  background: #141a14;
+  border: 2px solid #090c09;
+  overflow: hidden;
+}
+
+.xp-bar-fill {
+  height: 100%;
+  width: 35%;
+  background: linear-gradient(180deg, #98ff63 0%, #57d63e 55%, #379926 100%);
+  box-shadow: 0 0 10px rgba(114, 255, 92, 0.7);
+  transition: width 0.6s ease;
+}
+
+.xp-bar-track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(10% - 1px),
+    rgba(0, 0, 0, 0.55) calc(10% - 1px),
+    rgba(0, 0, 0, 0.55) 10%
+  );
+  pointer-events: none;
+}
+
+/* Shimmer Glint Sweep on Green Minecraft Buttons */
+.mc-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.mc-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transition: left 0.45s ease;
+  pointer-events: none;
+}
+
+.mc-btn:hover::before {
+  left: 135%;
+}
+
+/* Clickable Home Technical Event Rows */
+.event-link {
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px 2px 2px;
+  border-radius: 2px;
+  transition: color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+}
+
+.event-link::after {
+  content: '▸';
+  font-size: 0.85em;
+  color: #e8aa4f;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.event-link:hover {
+  color: #ffe28a;
+  background-color: rgba(255, 255, 255, 0.06);
+  transform: translateX(3px);
+}
+
+.event-link:hover::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Subtle Hover Micro-Interactions on Panels & Icons */
+.events-panel,
+.reg-panel {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.events-panel:hover,
+.reg-panel:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.55),
+    0 18px 34px rgba(0, 0, 0, 0.72);
+}
+
+.event-group:hover .event-icon,
+.events-panel:hover .events-pickaxe {
+  animation: iconBob 0.55s ease-in-out;
+}
+
+@keyframes iconBob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  45% { transform: translateY(-5px) rotate(-5deg); }
+  75% { transform: translateY(-2px) rotate(3deg); }
+}
+
+/* Crisp Staggered Entrance Animations */
+@keyframes blockDropIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-kicker { animation: blockDropIn 0.4s ease-out both; }
+.hero-logo-wrap { animation: blockDropIn 0.5s ease-out 0.08s both; }
+.hero-tagline { animation: blockDropIn 0.45s ease-out 0.16s both; }
+.info-sign { animation: blockDropIn 0.5s ease-out 0.22s both; }
+.mc-countdown { animation: blockDropIn 0.5s ease-out 0.28s both; }
+.events-panel { animation: blockDropIn 0.55s ease-out 0.34s both; }
+.reg-panel { animation: blockDropIn 0.55s ease-out 0.42s both; }
+
+/* Smooth Modal Pop-In on events.html */
+.event-modal-frame {
+  animation: modalPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.93) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Responsive Splash Text Fit */
+@media (max-width: 640px) {
+  .mc-splash {
+    right: -6px;
+    bottom: -12px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ================= FULLSCREEN BACKGROUND VIDEO ================= */
+.bg-video-wrap {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.02); /* hides any thin edge artifacts */
+}
+
+/* Subtle dark tint so the hero text and panels stay crisp over any video */
+.bg-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 12, 20, 0.35) 0%,
+    rgba(10, 12, 20, 0.2) 50%,
+    rgba(10, 12, 20, 0.45) 100%
+  );
+}

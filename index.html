@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FISICA 2027 | SACS MAVMM Engineering College</title>
+
+  <!-- Clean sans-serif for subtitles, body text & footer details -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+    <!-- ================= LOOPING BACKGROUND VIDEO ================= -->
+  <div class="bg-video-wrap" aria-hidden="true">
+    <video class="bg-video" autoplay muted loop playsinline>
+      <source src="assets/bg-video.mp4" type="video/mp4" />
+    </video>
+    <div class="bg-video-overlay"></div>
+  </div>
+  
+  <!-- ================= TOP OBSIDIAN NAVBAR ================= -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-college">SACS MAVMM ENGINEERING COLLEGE</span>
+        <span class="brand-dept">Department of Computer Science and Engineering</span>
+      </a>
+
+      <!-- Mobile menu toggle -->
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link active">HOME</a></li>
+          <li><a href="events.html" class="nav-link">EVENTS</a></li>
+          <li><a href="registration.html" class="nav-link">REGISTRATION</a></li>
+          <li><a href="contact.html" class="nav-link">CONTACT</a></li>
+        </ul>
+
+        <!-- Replace href with your live Google Form URL -->
+        <a
+          href="https://forms.gle/YOUR-FORM-LINK"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mc-btn mc-btn-nav"
+        >
+          REGISTER
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= MAIN EVENING CANVAS ================= -->
+  <main class="page-main">
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero">
+      <p class="hero-kicker">TECHNICAL SYMPOSIUM 2027</p>
+
+      <div class="hero-logo-wrap">
+        <img
+          src="assets/fisica-logo.png"
+          alt="FISICA"
+          class="hero-logo"
+        />
+        <span class="mc-splash" id="mcSplash" title="Click for another splash!">CSE Edition 2027!</span>
+      </div>
+
+      <p class="hero-tagline">Chart &bull; Conquer &bull; Create</p>
+
+      <div class="info-sign">
+        <img src="assets/icon-torch.png" alt="" class="sign-torch sign-torch-left" aria-hidden="true" />
+        <img src="assets/icon-torch.png" alt="" class="sign-torch sign-torch-right" aria-hidden="true" />
+
+        <div class="info-sign-inner">
+          <p class="sign-row">
+            <span class="sign-label">DATE:</span>
+            <span class="sign-value">FEBRUARY 12, 2027</span>
+          </p>
+          <p class="sign-row">
+            <span class="sign-label">VENUE:</span>
+            <span class="sign-value">SACS MAVMM ENGINEERING COLLEGE</span>
+          </p>
+          <p class="sign-row">
+            <span class="sign-label">ELIGIBILITY:</span>
+            <span class="sign-value-body">Open to all college students.</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Live Minecraft XP Countdown -->
+      <div class="mc-countdown" id="mcCountdown" aria-label="Countdown to FISICA 2027">
+        <div class="cd-header">
+          <span><span class="cd-live-dot"></span><span id="cdStatus">EVENT STARTS IN</span></span>
+          <span>FEB 12, 2027 &bull; 9:00 AM</span>
+        </div>
+        <div class="cd-grid">
+          <div class="cd-slot"><span class="cd-num" id="cdDays">--</span><span class="cd-unit">Days</span></div>
+          <div class="cd-slot"><span class="cd-num" id="cdHours">--</span><span class="cd-unit">Hours</span></div>
+          <div class="cd-slot"><span class="cd-num" id="cdMins">--</span><span class="cd-unit">Mins</span></div>
+          <div class="cd-slot"><span class="cd-num" id="cdSecs">--</span><span class="cd-unit">Secs</span></div>
+        </div>
+        <div class="xp-bar-track" aria-hidden="true">
+          <div class="xp-bar-fill" id="cdXpFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOME PANELS ================= -->
+    <section class="home-panels">
+
+      <!-- LEFT PANEL: COBBLESTONE EVENTS BOX -->
+      <div class="events-panel">
+        <div class="events-inner">
+
+          <div class="event-group">
+            <img src="assets/icon-technical.png" alt="" class="event-icon" aria-hidden="true" />
+            <div class="event-content">
+              <h2 class="panel-heading">TECHNICAL EVENTS</h2>
+              <ol class="event-list">
+                <li><a href="events.html?event=paper-presentation" class="event-link">Paper Presentation / Idea Presentation</a></li>
+                <li><a href="events.html?event=web-verse" class="event-link">Web Verse</a></li>
+                <li><a href="events.html?event=logical-arena" class="event-link">Logical Arena</a></li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="event-group">
+            <img src="assets/icon-nontechnical.png" alt="" class="event-icon" aria-hidden="true" />
+            <div class="event-content">
+              <h2 class="panel-heading">NON-TECHNICAL EVENTS</h2>
+              <ol class="event-list">
+                <li>[Event 1 &ndash; To Be Announced]</li>
+                <li>[Event 2 &ndash; To Be Announced]</li>
+                <li>[Event 3 &ndash; To Be Announced]</li>
+              </ol>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right cobblestone decorative strip with Diamond Pickaxe -->
+        <div class="events-side-strip" aria-hidden="true">
+          <img src="assets/icon-pickaxe.png" alt="" class="events-pickaxe" />
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL: OAK WOOD REGISTRATION BOX -->
+      <div class="reg-panel">
+        <!-- 4 Iron Corner Brackets -->
+        <span class="wood-corner tl" aria-hidden="true"></span>
+        <span class="wood-corner tr" aria-hidden="true"></span>
+        <span class="wood-corner bl" aria-hidden="true"></span>
+        <span class="wood-corner br" aria-hidden="true"></span>
+
+        <div class="reg-inner">
+          <div class="reg-top">
+            <div class="reg-details">
+              <h2 class="panel-heading">REGISTRATION DETAILS</h2>
+
+              <div class="reg-block">
+                <p class="reg-label">Registration Fee:</p>
+                <p class="reg-text">&#8377;200 per participant</p>
+              </div>
+
+              <div class="reg-block">
+                <p class="reg-label">Registration Deadline:</p>
+                <p class="reg-text">February 10, 2027</p>
+              </div>
+            </div>
+
+            <!-- QR Code Placeholder -->
+            <div class="qr-card">
+              <div class="qr-box">
+                <svg class="qr-svg" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR Code Placeholder">
+                  <rect width="29" height="29" fill="#ffffff" />
+                  <path fill="#111111" d="M2 2h7v7H2zM3 3v5h5V3zM4 4h3v3H4z"/>
+                  <path fill="#111111" d="M20 2h7v7h-7zM21 3v5h5V3zM22 4h3v3h-3z"/>
+                  <path fill="#111111" d="M2 20h7v7H2zM3 21v5h5v-5zM4 22h3v3H4z"/>
+                  <path fill="#111111" d="
+                    M11 2h2v2h-2z M15 2h1v3h-1z M17 3h2v2h-2z
+                    M11 5h3v1h-3z M16 6h3v2h-3z M12 7h2v2h-2z
+                    M2 11h2v2H2z M5 11h3v1H5z M9 10h2v3H9z M13 10h2v2h-2z M17 10h2v2h-2z M21 11h3v2h-3z M25 10h2v3h-2z
+                    M3 14h2v2H3z M7 13h2v3H7z M11 14h4v2h-4z M16 13h2v3h-2z M19 14h2v2h-2z M23 14h2v3h-2z
+                    M2 17h3v2H2z M6 17h2v2H6z M10 17h2v2h-2z M14 17h3v2h-3z M18 18h2v2h-2z M21 17h2v2h-2z M25 16h2v3h-2z
+                    M11 20h2v3h-2z M14 20h2v2h-2z M17 21h3v2h-3z M21 20h4v1h-4z M26 20h1v3h-1z
+                    M11 24h3v3h-3z M15 23h2v2h-2z M18 24h2v3h-2z M21 22h3v3h-3z M22 23h1v1h-1z M25 24h2v3h-2z M16 26h2v1h-2z
+                  "/>
+                </svg>
+              </div>
+              <span class="qr-caption">SCAN TO REGISTER</span>
+            </div>
+          </div>
+
+          <!-- Replace href with your live Google Form URL -->
+          <a
+            href="https://forms.gle/YOUR-FORM-LINK"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mc-btn mc-btn-register"
+          >
+            REGISTER NOW
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ================= BOTTOM CONTACT FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <h2 class="footer-heading">CONTACT DETAILS</h2>
+
+      <div class="footer-contacts">
+        <div class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+          </svg>
+          <span>
+            <a href="tel:+919876543210">+91 98765 43210</a>
+            <span class="sep">|</span>
+            <a href="tel:+9198765432109">+91 98765 432109</a>
+          </span>
+        </div>
+
+        <a href="mailto:fisica@sacsmavmm.ac.in" class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+          <span>fisica@sacsmavmm.ac.in</span>
+        </a>
+
+        <a href="https://instagram.com/fisica_sacs" target="_blank" rel="noopener noreferrer" class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>@fisica_sacs</span>
+        </a>
+      </div>
+
+      <hr class="footer-divider" />
+
+      <p class="footer-copy">
+        &copy; 2027 SACS MAVMM Engineering College &bull; Department of Computer Science and Engineering. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+  </script>
+  <script src="js/effects.js"></script>
+</body>
+</html>

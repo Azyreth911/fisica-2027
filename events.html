@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events | FISICA 2027 – SACS MAVMM Engineering College</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ================= TOP OBSIDIAN NAVBAR ================= -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-college">SACS MAVMM ENGINEERING COLLEGE</span>
+        <span class="brand-dept">Department of Computer Science and Engineering</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">HOME</a></li>
+          <li><a href="events.html" class="nav-link active-tab">EVENTS</a></li>
+          <li><a href="registration.html" class="nav-link">REGISTRATION</a></li>
+          <li><a href="contact.html" class="nav-link">CONTACT</a></li>
+        </ul>
+
+        <a
+          href="https://forms.gle/YOUR-FORM-LINK"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mc-btn mc-btn-nav"
+          data-register-link
+        >
+          REGISTER
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= MAIN EVENTS ARENA ================= -->
+  <main class="page-main events-page-main">
+
+    <!-- Page Banner -->
+    <section class="page-hero">
+      <h1 class="arena-title">FISICA 2027 &bull; EVENTS ARENA</h1>
+      <p class="arena-subtitle">
+        TECHNICAL SYMPOSIUM 2027 <span>|</span> FEBRUARY 12, 2027 <span>|</span> SACS MAVMM ENGINEERING COLLEGE
+      </p>
+      <div class="eligibility-pill">
+        <span class="sign-label">ELIGIBILITY:</span>
+        <span class="sign-value-body">Open to all college students.</span>
+      </div>
+    </section>
+
+    <!-- TECHNICAL EVENTS PANEL -->
+    <section class="arena-section" aria-labelledby="tech-events-heading">
+      <div class="arena-header-bar">
+        <img src="assets/icon-technical.png" alt="" class="arena-bar-icon" aria-hidden="true" />
+        <h2 class="arena-bar-title" id="tech-events-heading">TECHNICAL EVENTS</h2>
+      </div>
+      <div class="arena-grid" id="techEventsGrid">
+        <!-- Populated from js/events-data.js -->
+      </div>
+    </section>
+
+    <!-- NON-TECHNICAL EVENTS PANEL -->
+    <section class="arena-section" aria-labelledby="nontech-events-heading">
+      <div class="arena-header-bar">
+        <img src="assets/icon-nontechnical.png" alt="" class="arena-bar-icon" aria-hidden="true" />
+        <h2 class="arena-bar-title" id="nontech-events-heading">NON-TECHNICAL EVENTS</h2>
+      </div>
+      <div class="arena-grid" id="nonTechEventsGrid">
+        <!-- Populated from js/events-data.js -->
+      </div>
+    </section>
+
+    <!-- BOTTOM REGISTRATION STRIP -->
+    <section class="arena-reg-strip">
+      <p class="strip-info">
+        Registration Fee: <strong>&#8377;200 per participant</strong>
+        <span class="strip-sep">|</span>
+        Deadline: <strong>February 10, 2027</strong>
+      </p>
+
+      <div class="strip-actions">
+        <div class="strip-qr-wrap">
+          <span class="strip-qr-label">SCAN TO<br />REGISTER</span>
+          <div class="mini-qr-box" aria-label="QR Code Placeholder">
+            <svg viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR Code">
+              <rect width="29" height="29" fill="#ffffff" />
+              <path fill="#111111" d="M2 2h7v7H2zM3 3v5h5V3zM4 4h3v3H4zM20 2h7v7h-7zM21 3v5h5V3zM22 4h3v3h-3zM2 20h7v7H2zM3 21v5h5v-5zM4 22h3v3H4z"/>
+              <path fill="#111111" d="M11 2h2v2h-2zM15 2h1v3h-1zM17 3h2v2h-2zM11 6h3v2h-3zM16 6h3v2h-3zM2 11h3v2H2zM7 11h3v2H7zM12 11h4v2h-4zM18 11h3v2h-3zM23 11h4v2h-4zM3 15h3v2H3zM9 14h3v3H9zM14 15h4v2h-4zM20 15h3v2h-3zM25 14h2v3h-2zM11 20h3v2h-3zM16 20h3v3h-3zM21 20h4v2h-4zM11 24h3v3h-3zM16 25h4v2h-4zM22 23h3v4h-3z"/>
+            </svg>
+          </div>
+        </div>
+
+        <a
+          href="https://forms.gle/YOUR-FORM-LINK"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mc-btn mc-btn-strip"
+          data-register-link
+        >
+          REGISTER NOW
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= EVENT DETAIL MODAL ================= -->
+  <div class="modal-backdrop" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="event-modal-frame">
+      <div class="event-modal-inner">
+
+        <!-- Modal Header -->
+        <div class="modal-header">
+          <div class="modal-title-group">
+            <div class="modal-icon-slot" id="modalIcon"></div>
+            <div>
+              <h2 class="modal-title" id="modalTitle">EVENT TITLE</h2>
+              <p class="modal-meta" id="modalMeta">Technical Event &bull; FISICA 2027 &bull; Department of CSE</p>
+              <span class="modal-status" id="modalStatus">[ REGISTRATION OPEN ]</span>
+            </div>
+          </div>
+
+          <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">
+            CLOSE [X]
+          </button>
+        </div>
+
+        <!-- 4-Column Quick Stats Bar -->
+        <div class="modal-stats-bar">
+          <div class="modal-stat">
+            <span class="stat-icon" aria-hidden="true">&#128101;</span>
+            <div>
+              <span class="stat-label">Team Size</span>
+              <span class="stat-value" id="modalTeam">1 – 3 Members</span>
+            </div>
+          </div>
+
+          <div class="modal-stat">
+            <span class="stat-icon" aria-hidden="true">&#127991;</span>
+            <div>
+              <span class="stat-label">Registration Fee</span>
+              <span class="stat-value" id="modalFee">&#8377;200 per participant</span>
+            </div>
+          </div>
+
+          <div class="modal-stat">
+            <span class="stat-icon" aria-hidden="true">&#128205;</span>
+            <div>
+              <span class="stat-label">Venue</span>
+              <span class="stat-value" id="modalVenue">CSE Department Labs</span>
+            </div>
+          </div>
+
+          <div class="modal-stat">
+            <span class="stat-icon" aria-hidden="true">&#128197;</span>
+            <div>
+              <span class="stat-label">Date &amp; Time</span>
+              <span class="stat-value" id="modalDateTime">Feb 12, 2027 | 10:00 AM onwards</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-Column Rules & Awards Body -->
+        <div class="modal-body-grid">
+          <div class="modal-subpanel">
+            <div class="modal-subpanel-bar">EVENT GUIDELINES &amp; RULES</div>
+            <ul class="modal-rules-list" id="modalRules"></ul>
+          </div>
+
+          <div class="modal-subpanel modal-awards-panel">
+            <div class="modal-subpanel-bar">AWARDS &amp; RECOGNITION</div>
+            <div class="modal-awards-content">
+              <div class="award-row">
+                <span class="award-trophy gold" aria-hidden="true">&#127942;</span>
+                <div>
+                  <p class="award-rank gold-text">1st Prize:</p>
+                  <p class="award-desc" id="modalPrize1">Cash Prize + Trophy + Certificate</p>
+                </div>
+              </div>
+
+              <div class="award-row">
+                <span class="award-trophy silver" aria-hidden="true">&#129352;</span>
+                <div>
+                  <p class="award-rank silver-text">2nd Prize:</p>
+                  <p class="award-desc" id="modalPrize2">Cash Prize + Certificate</p>
+                </div>
+              </div>
+
+              <p class="award-note" id="modalPrizeNote">
+                Participation certificate for all registered attendees.
+              </p>
+
+              <div class="modal-cta-row">
+                <div class="modal-qr-mini">
+                  <span class="strip-qr-label">SCAN TO<br />REGISTER</span>
+                  <div class="mini-qr-box">
+                    <svg viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR Code">
+                      <rect width="29" height="29" fill="#ffffff" />
+                      <path fill="#111111" d="M2 2h7v7H2zM3 3v5h5V3zM4 4h3v3H4zM20 2h7v7h-7zM21 3v5h5V3zM22 4h3v3h-3zM2 20h7v7H2zM3 21v5h5v-5zM4 22h3v3H4z"/>
+                      <path fill="#111111" d="M11 2h2v2h-2zM15 2h1v3h-1zM17 3h2v2h-2zM11 6h3v2h-3zM16 6h3v2h-3zM2 11h3v2H2zM7 11h3v2H7zM12 11h4v2h-4zM18 11h3v2h-3zM23 11h4v2h-4zM3 15h3v2H3zM9 14h3v3H9zM14 15h4v2h-4zM20 15h3v2h-3zM25 14h2v3h-2zM11 20h3v2h-3zM16 20h3v3h-3zM21 20h4v2h-4zM11 24h3v3h-3zM16 25h4v2h-4zM22 23h3v4h-3z"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <a
+                  href="https://forms.gle/YOUR-FORM-LINK"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mc-btn mc-btn-modal"
+                  data-register-link
+                >
+                  REGISTER FOR THIS EVENT
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Back Link -->
+        <button type="button" class="modal-back-link" id="modalBackBtn">[ Back to Events ]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= BOTTOM CONTACT FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <h2 class="footer-heading">CONTACT DETAILS</h2>
+
+      <div class="footer-contacts">
+        <div class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+          </svg>
+          <span>
+            <a href="tel:+919876543210">+91 98765 43210</a>
+            <span class="sep">|</span>
+            <a href="tel:+9198765432109">+91 98765 432109</a>
+          </span>
+        </div>
+
+        <a href="mailto:fisica@sacsmavmm.ac.in" class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+          <span>fisica@sacsmavmm.ac.in</span>
+        </a>
+
+        <a href="https://instagram.com/fisica_sacs" target="_blank" rel="noopener noreferrer" class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>@fisica_sacs</span>
+        </a>
+      </div>
+
+      <hr class="footer-divider" />
+
+      <p class="footer-copy">
+        &copy; 2027 SACS MAVMM Engineering College &bull; Department of Computer Science and Engineering. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/events-data.js"></script>
+  <script>
+    // Mobile navbar toggle
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+    navToggle.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Apply centralized Google Form link to all register buttons
+    document.querySelectorAll('[data-register-link]').forEach((el) => {
+      el.href = SYMPOSIUM_CONFIG.googleFormUrl;
+    });
+
+    // Render Technical Event Cards
+    const techGrid = document.getElementById('techEventsGrid');
+    EVENTS_DATA.technical.forEach((ev) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'arena-card arena-card-clickable';
+      card.innerHTML = `
+        <div class="arena-card-top">
+          <div class="arena-card-icon">${EVENT_ICONS[ev.iconKey]}</div>
+          <div class="arena-card-copy">
+            <h3 class="arena-card-title">${ev.title}</h3>
+            <p class="arena-card-desc">${ev.shortDesc}</p>
+          </div>
+        </div>
+        <div class="arena-card-foot">
+          <p class="arena-card-meta">${ev.cardMeta}</p>
+          <span class="arena-card-tag">${ev.actionTag}</span>
+        </div>
+      `;
+      card.addEventListener('click', () => openEventModal(ev));
+      techGrid.appendChild(card);
+    });
+
+    // Render Non-Technical TBA Cards
+    const nonTechGrid = document.getElementById('nonTechEventsGrid');
+    EVENTS_DATA.nonTechnical.forEach((ev) => {
+      const card = document.createElement('div');
+      card.className = 'arena-card arena-card-tba';
+      card.innerHTML = `
+        <div class="arena-card-top">
+          <div class="arena-card-icon">
+            <img src="assets/icon-nontechnical.png" alt="" aria-hidden="true" />
+          </div>
+          <div class="arena-card-copy">
+            <h3 class="arena-card-title">${ev.title}</h3>
+            <p class="arena-card-desc">${ev.shortDesc}</p>
+            <span class="arena-card-tag">${ev.actionTag}</span>
+          </div>
+        </div>
+      `;
+      nonTechGrid.appendChild(card);
+    });
+
+    // Modal Open / Close Logic
+    const modal = document.getElementById('eventModal');
+    const closeBtn = document.getElementById('modalCloseBtn');
+    const backBtn = document.getElementById('modalBackBtn');
+
+    function openEventModal(ev) {
+      document.getElementById('modalIcon').innerHTML = EVENT_ICONS[ev.iconKey];
+      document.getElementById('modalTitle').textContent = ev.title.toUpperCase();
+      document.getElementById('modalMeta').textContent = `${ev.category} • FISICA 2027 • Department of CSE`;
+      document.getElementById('modalStatus').textContent = ev.status;
+      document.getElementById('modalTeam').textContent = ev.teamSize;
+      document.getElementById('modalFee').textContent = SYMPOSIUM_CONFIG.fee;
+      document.getElementById('modalVenue').textContent = ev.venue;
+      document.getElementById('modalDateTime').textContent = ev.dateTime;
+
+      const rulesList = document.getElementById('modalRules');
+      rulesList.innerHTML = ev.rules.map((r) => `<li>${r}</li>`).join('');
+
+      document.getElementById('modalPrize1').textContent = ev.prizes.first;
+      document.getElementById('modalPrize2').textContent = ev.prizes.second;
+      document.getElementById('modalPrizeNote').textContent = ev.prizes.note;
+
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+
+    function closeEventModal() {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    closeBtn.addEventListener('click', closeEventModal);
+    backBtn.addEventListener('click', closeEventModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeEventModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.hidden) closeEventModal();
+    });
+  </script>
+</body>
+</html>
