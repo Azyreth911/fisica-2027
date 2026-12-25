@@ -1882,3 +1882,146 @@ a.contact-item:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* ================= CONTACT PAGE ================= */
+.contact-page-main {
+  width: min(1120px, 92%);
+  margin: 0 auto;
+  padding: 28px 0 54px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.contact-page-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.contact-card {
+  display: block;
+}
+
+.coord-section {
+  margin-top: 18px;
+}
+
+.coord-group-title {
+  font-family: var(--font-mc);
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  color: #8cff73;
+  margin-bottom: 10px;
+}
+
+.coord-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.coord-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(14, 16, 22, 0.6);
+  border: 2px solid #353945;
+  padding: 10px 14px;
+}
+
+.coord-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+.coord-role {
+  font-size: 0.8rem;
+  color: #aeb6c7;
+  margin-top: 2px;
+}
+
+.coord-phone {
+  flex-shrink: 0;
+  font-family: var(--font-mc);
+  font-size: 0.88rem;
+  color: #ffe28a;
+  text-decoration: none;
+  background: rgba(255, 226, 138, 0.1);
+  border: 1px solid rgba(255, 226, 138, 0.35);
+  padding: 6px 10px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.coord-phone:hover {
+  background: rgba(255, 226, 138, 0.22);
+  color: #ffffff;
+}
+
+.contact-oak-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  height: 100%;
+}
+
+/* Embedded Campus Map Obsidian Box */
+.map-panel {
+  background: rgba(16, 18, 26, 0.88);
+  border: 3px solid #484d5b;
+  box-shadow:
+    inset 0 0 0 2px #0f1117,
+    0 12px 26px rgba(0, 0, 0, 0.65);
+  padding: 20px 24px 24px;
+  animation: blockDropIn 0.55s ease-out 0.25s both;
+}
+
+.map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.map-tag {
+  font-family: var(--font-mc);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: #aeb6c7;
+}
+
+.map-frame-wrap {
+  width: 100%;
+  height: 320px;
+  border: 3px solid #2b2f3a;
+  overflow: hidden;
+  background: #101218;
+}
+
+.map-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .contact-page-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .coord-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .map-frame-wrap {
+    height: 260px;
+  }
+}
