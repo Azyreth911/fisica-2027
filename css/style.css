@@ -2082,10 +2082,13 @@ a.contact-item:hover {
 
 .timeline-info h3 {
   font-family: var(--font-mc);
-  font-size: 0.96rem;
-  letter-spacing: 0.03em;
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
   color: #ffe28a;
-  margin-bottom: 3px;
+  text-shadow: 2px 2px 0 #14161e;
+  margin-bottom: 6px;
 }
 
 .timeline-info p {
