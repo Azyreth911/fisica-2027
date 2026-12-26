@@ -286,4 +286,60 @@
       spawnSparkBurst(e.clientX, e.clientY, theme);
     });
   });
+
+  // ================= BACKGROUND MUSIC (HAGGSTROM) =================
+  const bgMusic = new Audio('assets/haggstrom.mp3');
+  bgMusic.loop = true;
+  bgMusic.volume = 0.35;
+
+  const musicBtn = document.createElement('button');
+  musicBtn.type = 'button';
+  musicBtn.className = 'mc-music-toggle';
+  musicBtn.setAttribute('aria-label', 'Toggle background music');
+  document.body.appendChild(musicBtn);
+
+  function updateMusicUI(isPlaying) {
+    musicBtn.classList.toggle('playing', isPlaying);
+    musicBtn.innerHTML = isPlaying
+      ? '<span class="music-icon">&#9835;</span><span class="music-label">MUSIC: ON</span>'
+      : '<span class="music-icon">&#9834;</span><span class="music-label">MUSIC: OFF</span>';
+  }
+
+  // Restore saved playback position across page navigation
+  const savedTime = parseFloat(sessionStorage.getItem('fisica_music_time') || '0');
+  const wasPlaying = sessionStorage.getItem('fisica_music_playing') === 'true';
+
+  if (savedTime > 0) {
+    bgMusic.addEventListener('loadedmetadata', () => {
+      if (savedTime < bgMusic.duration) bgMusic.currentTime = savedTime;
+    }, { once: true });
+  }
+
+  if (wasPlaying) {
+    bgMusic.play()
+      .then(() => updateMusicUI(true))
+      .catch(() => updateMusicUI(false)); // Fallback if browser blocks resume
+  } else {
+    updateMusicUI(false);
+  }
+
+  musicBtn.addEventListener('click', () => {
+    if (bgMusic.paused) {
+      bgMusic.play()
+        .then(() => {
+          sessionStorage.setItem('fisica_music_playing', 'true');
+          updateMusicUI(true);
+        })
+        .catch(() => {});
+    } else {
+      bgMusic.pause();
+      sessionStorage.setItem('fisica_music_playing', 'false');
+      updateMusicUI(false);
+    }
+  });
+
+  window.addEventListener('beforeunload', () => {
+    sessionStorage.setItem('fisica_music_time', String(bgMusic.currentTime));
+  });
+  
 })();
