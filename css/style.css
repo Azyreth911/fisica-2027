@@ -2254,3 +2254,45 @@ div:has(> .modal-header) {
     font-size: 0.72rem;
   }
 }
+
+/* ================= MOBILE NAVBAR ALIGNMENT FIX ================= */
+@media (max-width: 860px) {
+  .nav-container {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px 12px !important;
+    padding: 10px 14px !important;
+  }
+
+  .brand {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    gap: 2px !important;
+  }
+
+  .brand-college {
+    font-size: clamp(0.74rem, 3.4vw, 0.92rem) !important;
+    line-height: 1.25 !important;
+    white-space: normal !important;
+  }
+
+  .brand-dept {
+    font-size: clamp(0.64rem, 2.7vw, 0.75rem) !important;
+    line-height: 1.25 !important;
+    white-space: normal !important;
+  }
+
+  .nav-toggle {
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+    align-self: center !important;
+  }
+
+  .nav-menu {
+    flex-basis: 100%;
+    width: 100%;
+  }
+}
