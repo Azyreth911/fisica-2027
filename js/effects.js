@@ -306,7 +306,6 @@
   }
 
   // Restore saved playback position across page navigation
-  const savedTime = parseFloat(sessionStorage.getItem('fisica_music_time') || '0');
   const START_OFFSET = 12; // Skips the quiet intro (adjust in seconds if needed)
   const savedTime = parseFloat(sessionStorage.getItem('fisica_music_time') || String(START_OFFSET));
   const wasPlaying = sessionStorage.getItem('fisica_music_playing') === 'true';
