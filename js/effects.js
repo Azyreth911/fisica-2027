@@ -545,3 +545,50 @@
 
   scheduleNextTeleport();
 })();
+
+(() => {
+  // -------- Footer Chicken Jockey --------
+  const footer = document.querySelector('footer, .footer, .site-footer');
+  if (!footer || document.querySelector('.mc-jockey-track')) return;
+
+  const track = document.createElement('div');
+  track.className = 'mc-jockey-track';
+  track.setAttribute('aria-hidden', 'true');
+
+  const mover = document.createElement('div');
+  mover.className = 'mc-jockey-mover';
+
+  const jockeyImg = document.createElement('img');
+  jockeyImg.className = 'mc-jockey-sprite';
+  jockeyImg.src = 'assets/chicken-jockey.webp'; // Change to .gif if you used the GIF fallback
+  jockeyImg.alt = '';
+  jockeyImg.draggable = false;
+  jockeyImg.onerror = () => track.remove();
+
+  mover.appendChild(jockeyImg);
+  track.appendChild(mover);
+  document.body.appendChild(track);
+
+  const positionTrack = () => {
+    if (!document.body.contains(track)) return;
+    const rect = footer.getBoundingClientRect();
+    const isRelative = getComputedStyle(document.body).position !== 'static';
+    const baseTop = isRelative ? document.body.getBoundingClientRect().top : -window.scrollY;
+    const baseLeft = isRelative ? document.body.getBoundingClientRect().left : -window.scrollX;
+
+    track.style.left = `${Math.round(rect.left - baseLeft)}px`;
+    track.style.width = `${Math.round(rect.width)}px`;
+    track.style.top = `${Math.round(rect.top - baseTop - track.offsetHeight)}px`;
+  };
+
+  jockeyImg.addEventListener('load', positionTrack);
+  positionTrack();
+  window.addEventListener('resize', positionTrack);
+  window.addEventListener('load', positionTrack);
+
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(positionTrack);
+    ro.observe(document.body);
+    ro.observe(footer);
+  }
+})();

@@ -2455,3 +2455,63 @@ div:has(> .modal-header) {
     right: -10px;
   }
 }
+
+/* ================= FOOTER CHICKEN JOCKEY ================= */
+footer,
+.footer,
+.site-footer {
+  margin-top: 72px !important;
+}
+
+.mc-jockey-track {
+  position: absolute;
+  height: 112px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.mc-jockey-mover {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: jockeySprintAcross 12s linear infinite;
+}
+
+.mc-jockey-sprite {
+  position: absolute;
+  left: 0;
+  bottom: -12px; /* Clips slight empty padding below the feet */
+  height: 112px;
+  width: auto;
+  user-select: none;
+  pointer-events: none;
+  filter: brightness(0.84) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.78));
+}
+
+@keyframes jockeySprintAcross {
+  0%   { transform: translate3d(-120px, 0, 0); }
+  100% { transform: translate3d(100%, 0, 0); }
+}
+
+@media (max-width: 768px) {
+  footer,
+  .footer,
+  .site-footer {
+    margin-top: 56px !important;
+  }
+
+  .mc-jockey-track {
+    height: 86px;
+  }
+
+  .mc-jockey-mover {
+    animation-duration: 7.5s;
+  }
+
+  .mc-jockey-sprite {
+    height: 86px;
+    bottom: -9px;
+  }
+}
