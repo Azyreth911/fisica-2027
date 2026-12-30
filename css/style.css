@@ -2309,3 +2309,149 @@ div:has(> .modal-header) {
 .schedule-panel .timeline-info p {
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
 }
+
+/* ================= SHADER-LIT MINECRAFT MOBS ================= */
+.mc-creeper-peek {
+  position: absolute;
+  width: 72px;
+  height: 58px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  cursor: pointer;
+  z-index: 6;
+  transform: scaleX(-1); /* Face inward toward REGISTRATION DETAILS */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mc-creeper-peek img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transform: translate3d(0, 12px, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+  filter: brightness(0.9) drop-shadow(0 3px 8px rgba(0, 0, 0, 0.75));
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+  animation: creeperWoodPeek 9.5s ease-in-out infinite;
+}
+
+.mc-creeper-peek:hover img {
+  animation-play-state: paused;
+  transform: translate3d(0, 0, 0);
+  filter: brightness(1) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.85));
+}
+
+.mc-creeper-peek.is-charging img {
+  animation: creeperChargeFlash 0.85s steps(2, end) forwards;
+}
+
+@keyframes creeperWoodPeek {
+  0%, 58%, 100% { transform: translate3d(0, 14px, 0); }
+  70%, 86%      { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes creeperChargeFlash {
+  0%   { transform: translate3d(0, 0, 0) scale(1);       filter: brightness(1); }
+  25%  { transform: translate3d(0, -2px, 0) scale(1.06); filter: brightness(2.8); }
+  50%  { transform: translate3d(0, 0, 0) scale(1.09);    filter: brightness(1.08); }
+  75%  { transform: translate3d(0, -3px, 0) scale(1.13); filter: brightness(3.2); }
+  100% { transform: translate3d(0, 14px, 0) scale(1);    filter: brightness(0.9); }
+}
+
+/* Teleporting Enderman (outer wrapper handles flip & teleport fade only) */
+.mc-enderman-mob {
+  position: fixed;
+  width: 96px;
+  z-index: 20;
+  cursor: pointer;
+  opacity: 0.94;
+  transform-origin: center bottom;
+  transition: opacity 0.32s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+  backface-visibility: hidden;
+}
+
+/* Inner image handles smooth GPU idle float */
+.mc-enderman-mob img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  animation: endermanSmoothFloat 3.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(190, 60, 255, 0.42));
+}
+
+.mc-enderman-mob.side-left {
+  left: clamp(8px, 2.2vw, 38px);
+  right: auto;
+  transform: translate3d(0, 0, 0) scaleX(1);
+}
+
+.mc-enderman-mob.side-right {
+  right: clamp(8px, 2.2vw, 38px);
+  left: auto;
+  transform: translate3d(0, 0, 0) scaleX(-1);
+}
+
+.mc-enderman-mob.is-teleporting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mc-enderman-mob.side-left.is-teleporting {
+  transform: translate3d(0, 0, 0) scaleX(0.76) scaleY(1.12);
+}
+
+.mc-enderman-mob.side-right.is-teleporting {
+  transform: translate3d(0, 0, 0) scaleX(-0.76) scaleY(1.12);
+}
+
+@keyframes endermanSmoothFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -8px, 0); }
+}
+
+/* Portal Teleport Particles */
+.mc-portal-particle {
+  position: fixed;
+  background: #c84bff;
+  box-shadow: 0 0 8px #d880ff;
+  pointer-events: none;
+  z-index: 25;
+  will-change: transform, opacity;
+  animation: portalParticleFade 0.68s ease-out forwards;
+}
+
+@keyframes portalParticleFade {
+  0%   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) scale(0.15); }
+}
+
+@media (max-width: 768px) {
+  .mc-creeper-peek {
+    width: 58px;
+    height: 46px;
+  }
+
+  .mc-enderman-mob {
+    width: 58px;
+    opacity: 0.82;
+    pointer-events: none;
+  }
+
+  .mc-enderman-mob.side-left {
+    left: -10px;
+  }
+
+  .mc-enderman-mob.side-right {
+    right: -10px;
+  }
+}

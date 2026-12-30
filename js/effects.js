@@ -344,3 +344,204 @@
   });
   
 })();
+
+(() => {
+  // -------- Find the oak wood REGISTRATION DETAILS panel --------
+  const findWoodRegPanel = () => {
+    const actionEls = Array.from(document.querySelectorAll('a, button')).filter(
+      (el) => !el.closest('nav, header, footer')
+    );
+
+    const regBtn = actionEls.find((el) =>
+      el.textContent.replace(/\s+/g, ' ').trim().toUpperCase().includes('REGISTER NOW')
+    );
+
+    if (regBtn) {
+      let node = regBtn.parentElement;
+      while (node && node !== document.body && node !== document.documentElement) {
+        const text = node.textContent.toUpperCase();
+        if (
+          text.includes('REGISTRATION DETAILS') &&
+          !text.includes('TECHNICAL EVENTS') &&
+          !text.includes('EVENT SCHEDULE')
+        ) {
+          return node;
+        }
+        node = node.parentElement;
+      }
+    }
+
+    const headings = Array.from(
+      document.querySelectorAll('h1, h2, h3, h4, .card-title, .panel-title')
+    );
+    const regHeading = headings.find((el) =>
+      el.textContent.replace(/\s+/g, ' ').trim().toUpperCase().includes('REGISTRATION DETAILS')
+    );
+
+    if (regHeading) {
+      let node = regHeading.parentElement;
+      while (node && node !== document.body && node !== document.documentElement) {
+        const rect = node.getBoundingClientRect();
+        if (
+          rect.width >= 220 &&
+          rect.height >= 160 &&
+          !node.textContent.toUpperCase().includes('TECHNICAL EVENTS')
+        ) {
+          return node;
+        }
+        node = node.parentElement;
+      }
+    }
+
+    return null;
+  };
+
+  // -------- Peeking Creeper (top-right oak border above REGISTER NOW) --------
+  const woodPanel = findWoodRegPanel();
+  if (woodPanel && !document.querySelector('.mc-creeper-peek')) {
+    const creeperBtn = document.createElement('button');
+    creeperBtn.type = 'button';
+    creeperBtn.className = 'mc-creeper-peek';
+    creeperBtn.setAttribute('aria-label', 'Creeper Easter egg');
+
+    const creeperImg = document.createElement('img');
+    creeperImg.src = 'assets/creeper.png';
+    creeperImg.alt = '';
+    creeperImg.draggable = false;
+    creeperImg.onerror = () => creeperBtn.remove();
+
+    creeperBtn.appendChild(creeperImg);
+    document.body.appendChild(creeperBtn);
+
+    const positionCreeper = () => {
+      if (!document.body.contains(creeperBtn)) return;
+      const rect = woodPanel.getBoundingClientRect();
+      const isRelative = getComputedStyle(document.body).position !== 'static';
+      const baseTop = isRelative ? document.body.getBoundingClientRect().top : -window.scrollY;
+      const baseLeft = isRelative ? document.body.getBoundingClientRect().left : -window.scrollX;
+      const rightInset = window.innerWidth <= 768 ? 16 : 24;
+
+      creeperBtn.style.left = `${Math.round(rect.right - baseLeft - creeperBtn.offsetWidth - rightInset)}px`;
+      creeperBtn.style.top = `${Math.round(rect.top - baseTop - creeperBtn.offsetHeight + 8)}px`;
+    };
+
+    creeperImg.addEventListener('load', positionCreeper);
+    positionCreeper();
+    window.addEventListener('resize', positionCreeper);
+    window.addEventListener('load', positionCreeper);
+
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(positionCreeper);
+      ro.observe(document.body);
+      ro.observe(woodPanel);
+    }
+
+    creeperBtn.addEventListener('click', () => {
+      if (creeperBtn.classList.contains('is-charging')) return;
+      creeperBtn.classList.add('is-charging');
+      setTimeout(() => creeperBtn.classList.remove('is-charging'), 850);
+    });
+  }
+
+  // -------- Auto-Teleporting Enderman --------
+  if (document.querySelector('.mc-enderman-mob')) return;
+
+  const enderman = document.createElement('div');
+  enderman.className = 'mc-enderman-mob side-right';
+  enderman.setAttribute('aria-hidden', 'true');
+
+  const endermanImg = document.createElement('img');
+  endermanImg.src = 'assets/enderman.png';
+  endermanImg.alt = '';
+  endermanImg.draggable = false;
+
+  let teleportTimer = null;
+  let lastSide = 'right';
+  let lastTop = 30;
+  let isTeleporting = false;
+
+  endermanImg.onerror = () => {
+    clearTimeout(teleportTimer);
+    enderman.remove();
+  };
+
+  enderman.appendChild(endermanImg);
+  enderman.style.top = `${lastTop}vh`;
+  document.body.appendChild(enderman);
+
+  function spawnPortalBurst(el) {
+    const rect = el.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+
+    for (let i = 0; i < 12; i++) {
+      const p = document.createElement('span');
+      p.className = 'mc-portal-particle';
+      const size = Math.random() < 0.5 ? 5 : 7;
+      p.style.width = `${size}px`;
+      p.style.height = `${size}px`;
+      p.style.left = `${cx + (Math.random() * rect.width * 0.7 - rect.width * 0.35)}px`;
+      p.style.top = `${cy + (Math.random() * rect.height * 0.7 - rect.height * 0.35)}px`;
+      p.style.setProperty('--dx', `${Math.round(Math.random() * 68 - 34)}px`);
+      p.style.setProperty('--dy', `${Math.round(Math.random() * 76 - 48)}px`);
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 700);
+    }
+  }
+
+  function scheduleNextTeleport() {
+    clearTimeout(teleportTimer);
+    const delay = 5000 + Math.random() * 3000; // Every 5-8 seconds
+    teleportTimer = setTimeout(teleportEnderman, delay);
+  }
+
+  function teleportEnderman() {
+    if (!document.body.contains(enderman) || isTeleporting) return;
+    if (document.hidden) {
+      scheduleNextTeleport();
+      return;
+    }
+
+    isTeleporting = true;
+    spawnPortalBurst(enderman);
+    enderman.classList.add('is-teleporting');
+
+    setTimeout(() => {
+      const nextSide = lastSide === 'left' ? 'right' : 'left';
+      const minTop = 18;
+      const maxTop = window.innerWidth <= 768 ? 56 : 62;
+      let nextTop = Math.round(minTop + Math.random() * (maxTop - minTop));
+      if (Math.abs(nextTop - lastTop) < 14) {
+        nextTop = nextTop > 40 ? minTop + 4 : maxTop - 4;
+      }
+
+      lastSide = nextSide;
+      lastTop = nextTop;
+
+      enderman.classList.toggle('side-left', nextSide === 'left');
+      enderman.classList.toggle('side-right', nextSide === 'right');
+      enderman.style.top = `${nextTop}vh`;
+
+      // Force instant layout swap while invisible so fade-in never slides
+      void enderman.offsetWidth;
+
+      enderman.classList.remove('is-teleporting');
+      spawnPortalBurst(enderman);
+      isTeleporting = false;
+      scheduleNextTeleport();
+    }, 360);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !isTeleporting) scheduleNextTeleport();
+  });
+
+  enderman.addEventListener('pointerenter', () => {
+    if (window.innerWidth > 768) teleportEnderman();
+  });
+  enderman.addEventListener('click', () => {
+    if (window.innerWidth > 768) teleportEnderman();
+  });
+
+  scheduleNextTeleport();
+})();
