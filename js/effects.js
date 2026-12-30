@@ -344,4 +344,37 @@
     sessionStorage.setItem('fisica_music_time', String(bgMusic.currentTime));
   });
   
+  // ================= XP SCROLL BAR & BACK TO TOP =================
+  const xpTrack = document.createElement('div');
+  xpTrack.className = 'xp-scroll-track';
+  xpTrack.setAttribute('aria-hidden', 'true');
+
+  const xpFill = document.createElement('div');
+  xpFill.className = 'xp-scroll-fill';
+  xpTrack.appendChild(xpFill);
+  document.body.appendChild(xpTrack);
+
+  const topBtn = document.createElement('button');
+  topBtn.type = 'button';
+  topBtn.className = 'mc-top-btn';
+  topBtn.setAttribute('aria-label', 'Scroll back to top');
+  topBtn.innerHTML = '&#9650;';
+  document.body.appendChild(topBtn);
+
+  function updateScrollUI() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+    xpFill.style.width = `${pct}%`;
+    topBtn.classList.toggle('visible', scrollTop > 320);
+  }
+
+  window.addEventListener('scroll', updateScrollUI, { passive: true });
+  window.addEventListener('resize', updateScrollUI, { passive: true });
+  updateScrollUI();
+
+  topBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  
 })();
