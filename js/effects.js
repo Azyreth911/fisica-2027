@@ -288,7 +288,7 @@
   });
 
   // ================= BACKGROUND MUSIC (HAGGSTROM) =================
-  const bgMusic = new Audio('assets/aria_math.mp3');
+  const bgMusic = new Audio('assets/Lullaby.mp3');
   bgMusic.loop = true;
   bgMusic.volume = 0.35;
 
