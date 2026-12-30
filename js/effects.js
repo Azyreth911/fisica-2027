@@ -290,7 +290,7 @@
   // ================= BACKGROUND MUSIC (HAGGSTROM) =================
   const bgMusic = new Audio('assets/Lullaby.mp3');
   bgMusic.loop = true;
-  bgMusic.volume = 0.35;
+  bgMusic.volume = 0.7;
 
   const musicBtn = document.createElement('button');
   musicBtn.type = 'button';
@@ -307,6 +307,8 @@
 
   // Restore saved playback position across page navigation
   const savedTime = parseFloat(sessionStorage.getItem('fisica_music_time') || '0');
+  const START_OFFSET = 12; // Skips the quiet intro (adjust in seconds if needed)
+  const savedTime = parseFloat(sessionStorage.getItem('fisica_music_time') || String(START_OFFSET));
   const wasPlaying = sessionStorage.getItem('fisica_music_playing') === 'true';
 
   if (savedTime > 0) {
